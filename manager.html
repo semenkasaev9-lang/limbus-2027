@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Менеджер ссылок — Limbus Company New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <main class="page-shell is-visible">
+    <header class="terminal-bar">
+      <div class="terminal-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>EXECUTIVE MANAGER CONSOLE // DANTE</span>
+      </div>
+      <div class="terminal-controls">
+        <span class="badge-pill">12 RECIPIENTS</span>
+        <span class="badge-pill">12 SINNERS</span>
+      </div>
+    </header>
+
+    <section class="manager-header">
+      <h1 class="manager-title">Панель управления поздравлениями 2027</h1>
+      <p class="manager-sub">
+        Эта страница предназначена только для вас — со страниц поздравлений на неё нет ссылок.
+        Имена и выбранных Грешников можно менять в файле <code>js/recipients.js</code>.
+      </p>
+    </section>
+
+    <h2 class="manager-section-title">Персональные ссылки для 12 получателей</h2>
+    <div id="links-grid" class="links-grid"></div>
+
+    <h2 class="manager-section-title">Галерея всех 12 Грешников (превью)</h2>
+    <div id="gallery-grid" class="gallery-grid"></div>
+
+    <footer class="terminal-footer">
+      LIMBUS COMPANY // PRIVATE MANAGER PAGE
+    </footer>
+  </main>
+
+  <script src="js/sinners.js"></script>
+  <script src="js/recipients.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>

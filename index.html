@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L.C.B. Terminal // Новогоднее послание 2027</title>
+  <meta name="description" content="Зашифрованное новогоднее послание 2027 от Грешника Limbus Company. Откройте терминал «Мефистофеля»." />
+  <meta name="theme-color" content="#09090c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="L.C.B. Terminal // Новогоднее послание 2027" />
+  <meta property="og:description" content="Входящий сигнал от терминала «Мефистофеля». Персональное поздравление с Новым 2027 годом от Грешника Limbus Company." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="L.C.B. Terminal // Новогоднее послание 2027" />
+  <meta name="twitter:description" content="Персональное поздравление с Новым 2027 годом от Грешника Limbus Company." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Интро терминала Mephistopheles -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Авторизация терминала Limbus Company">
+    <div class="intro-panel">
+      <div class="intro-top-tag">
+        <span>MEPHISTOPHELES // L.C.B.</span>
+        <span>CYCLE 2027</span>
+      </div>
+      <div id="intro-emblem" class="intro-emblem-wrap" aria-hidden="true"></div>
+      <h1 class="intro-title">Входящее послание</h1>
+      <p id="intro-subtitle" class="intro-subtitle">СИНХРОНИЗАЦИЯ ТЕРМИНАЛА...</p>
+      <div id="intro-log" class="intro-log"></div>
+      <div class="intro-progress">
+        <div id="intro-progress-bar" class="intro-progress-bar"></div>
+      </div>
+      <button id="intro-open-btn" class="btn-primary" type="button" disabled>
+        ОТКРЫТЬ ПОСЛАНИЕ [ACCESS DOSSIER]
+      </button>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <main id="page-shell" class="page-shell">
+    <header class="terminal-bar">
+      <div class="terminal-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>LIMBUS COMPANY // L.C.B. DISPATCH</span>
+      </div>
+      <div class="terminal-controls">
+        <span id="top-sinner-code" class="badge-pill">LCB-00</span>
+        <span class="badge-pill">NEW YEAR 2027</span>
+        <button id="sfx-toggle" class="sfx-btn" type="button">SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- Контейнер досье -->
+    <section id="dossier-view" class="dossier-card" hidden>
+      <div class="hazard-strip" aria-hidden="true"></div>
+      <div class="dossier-grid">
+        <div class="portrait-column">
+          <div class="portrait-frame">
+            <img id="sinner-portrait" src="" alt="Портрет Грешника" />
+            <div id="portrait-fallback" class="portrait-fallback">
+              <div id="fallback-emblem"></div>
+              <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;">L.C.B. EMBLEM</span>
+            </div>
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <div id="portrait-number" class="portrait-number">NO. 01</div>
+            <div id="portrait-emblem-badge" class="portrait-emblem-badge" aria-hidden="true"></div>
+            <div class="portrait-caption">
+              <span>E.G.O</span>
+              <span id="portrait-ego" class="ego-tag">—</span>
+            </div>
+          </div>
+
+          <div class="sinner-meta-box">
+            <div class="sinner-meta-row">
+              <span>UNIT</span>
+              <strong id="meta-code">LCB-01</strong>
+            </div>
+            <div class="sinner-meta-row">
+              <span>STATUS</span>
+              <strong>ACTIVE // NY-2027</strong>
+            </div>
+            <div class="sinner-meta-row">
+              <span>CHANNEL</span>
+              <strong>ENCRYPTED</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-column">
+          <div class="recipient-banner">
+            <span>АДРЕСАТ:</span>
+            <strong id="recipient-name">—</strong>
+          </div>
+
+          <div class="sinner-name-row">
+            <h2 id="sinner-name-ru" class="sinner-name-ru">—</h2>
+            <span id="sinner-name-en" class="sinner-name-en">—</span>
+          </div>
+          <p id="sinner-role-title" class="sinner-role-title">—</p>
+
+          <blockquote id="sinner-quote" class="sinner-quote"></blockquote>
+
+          <div id="letter-title" class="letter-title">НОВОГОДНЕЕ ПОСЛАНИЕ</div>
+          <div id="letter-body" class="letter-body"></div>
+          <div id="letter-signoff" class="letter-signoff"></div>
+
+          <div id="custom-note-box" class="custom-note-box" hidden>
+            <div class="custom-note-label">P.S. // ПРИПИСКА ОТ МЕНЕДЖЕРА</div>
+            <div id="custom-note-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактив: Бросок монеты -->
+    <section id="coin-section" class="coin-section" hidden>
+      <div class="coin-header">
+        <div class="coin-heading">COIN TOSS // ПРОГНОЗ НА 2027 ГОД</div>
+        <div class="sanity-meter">
+          <span>SANITY (SP)</span>
+          <span id="sanity-value" class="sanity-value">+25</span>
+        </div>
+      </div>
+
+      <div class="coin-stage">
+        <div class="coin-visual-wrap">
+          <div id="coin-disc" class="coin-disc">2027</div>
+        </div>
+
+        <div>
+          <p id="coin-prompt" class="coin-prompt"></p>
+          <div id="coin-result-box" class="coin-result-box">
+            <div id="coin-result-title" class="coin-result-title"></div>
+            <p id="coin-result-text" class="coin-result-text"></p>
+            <span id="coin-buff-tag" class="coin-buff-tag"></span>
+          </div>
+          <button id="coin-toss-btn" class="btn-primary btn-coin" type="button">
+            ПОДБРОСИТЬ МОНЕТУ [TOSS COIN]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран ошибки доступа -->
+    <section id="denied-view" class="denied-card" hidden>
+      <div class="denied-code">ERROR 403 // INVALID SIGNAL</div>
+      <h2 class="denied-title">Послание не найдено</h2>
+      <p class="denied-text">
+        Терминал «Мефистофеля» не распознал персональный код доступа.
+        Проверьте, что вы перешли по полной ссылке, которую вам отправили.
+      </p>
+    </section>
+
+    <footer class="terminal-footer">
+      LIMBUS COMPANY BUS DEPARTMENT // NEW YEAR 2027 DISPATCH
+    </footer>
+  </main>
+
+  <script src="js/sinners.js"></script>
+  <script src="js/recipients.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -19,7 +19,7 @@ window.RECIPIENTS = [
   {
     slot: 2,
     token: 'f3v8q1n5',
-    name: 'Ваня',
+    name: 'Лёша',
     sinnerId: 'faust',
     customNote: ''
   },
@@ -91,6 +91,13 @@ window.RECIPIENTS = [
     token: 'g6c1w8q3',
     name: 'Артём',
     sinnerId: 'gregor',
+    customNote: ''
+  },
+  {
+    slot: 13,
+    token: 't0c7k4m9',
+    name: 'Ваня',
+    sinnerId: 'dante',
     customNote: ''
   }
 ];

@@ -19,7 +19,7 @@ window.RECIPIENTS = [
   {
     slot: 2,
     token: 'f3v8q1n5',
-    name: 'Лёша',
+    name: 'Ваня',
     sinnerId: 'faust',
     customNote: ''
   },
